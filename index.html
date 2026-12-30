@@ -245,6 +245,12 @@ html.punOpen{overflow:hidden}
 .signoff b{color:#ff873c}
 .credit small{display:block;font:italic 300 .8125rem/1.32 var(--serif);letter-spacing:.006em;color:#bbb2a7}
 .credit small span{display:block}
+.credit .publisher,.credit .inquiries{font:inherit;color:inherit}
+.credit .publisher{margin-top:12px}
+.credit .publisher a,.credit .inquiries a{display:inline-block;line-height:2;text-decoration:underline;text-underline-offset:3px}
+.credit .inquiries a{padding:0 5px}
+.credit .publisher a:hover,.credit .inquiries a:hover{color:var(--accent)}
+.credit .publisher a:after,.credit .inquiries a:after{content:none}
 @media(min-width:560px){.credit small span{display:inline}}
 @media print{.hero h1.flying{visibility:visible!important;transform:none!important}}
 .stylePicker{position:relative;margin-left:auto;flex:none;height:44px;display:flex;align-items:center}
@@ -688,7 +694,8 @@ h2{letter-spacing:-.022em}
 <footer class="credit">
 <div class="signoff"><a id="secretLink" href="#extra-cheese">in <em>crust</em> we trust<b>.</b></a></div>
 <small>Recipes developed by <a id="authorLink" href="#yogesh" aria-label="About Yogesh Patel">Yogesh Patel</a> for home use. <span><button class="vary" type="button">Results may vary.</button></span></small>
-<small>A hobby project by Indigo Sun Studios LLC.</small>
+<small class="publisher">© 2026 <a href="https://indigosunstudios.com/">Indigo Sun Studios LLC</a>. <span>All rights reserved.</span></small>
+<small class="inquiries"><a href="mailto:hello@indigosunstudios.com">Contact</a> · <a href="mailto:privacy@indigosunstudios.com">Privacy inquiries</a></small>
 </footer><div id="toast" role="status" hidden></div>
 
 <dialog id="cheesePage" aria-labelledby="punTitle">
@@ -1923,7 +1930,7 @@ for(const {link,page} of extras){
  };
  page.querySelectorAll('a[href="#"]').forEach(a=>a.onclick=leaveExtra);
  const footer=document.querySelector('body > footer.credit').cloneNode(true);
- for(const a of footer.querySelectorAll('a')){
+ for(const a of footer.querySelectorAll('a[href^="#"]')){
   a.removeAttribute('id');
   if(a.hash===link.hash)a.setAttribute('aria-current','page');
   a.onclick=e=>{
